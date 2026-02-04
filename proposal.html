@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Long-Distance Valentine 💌</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins',sans-serif; }
+body {
+  height:100vh; display:flex; justify-content:center; align-items:center;
+  background: radial-gradient(#0d0d0d,#220022); overflow:hidden; color:#ff9de2; position:relative;
+}
+.container {
+  background: rgba(0,0,0,0.5); backdrop-filter: blur(16px); padding:35px;
+  border-radius:30px; width:90%; max-width:440px; text-align:center;
+  box-shadow:0 25px 60px rgba(0,0,0,0.7); z-index:10;
+}
+h1{color:#ff66cc;margin-bottom:15px;}
+.typing{min-height:120px;font-size:18px;color:#ff99dd;white-space:pre-line;}
+button{
+  padding:10px 24px; margin:8px; border:none; border-radius:25px;
+  cursor:pointer; font-size:15px; transition:0.3s;
+}
+#yesBtn{background:#ff66cc;color:white;box-shadow:0 0 15px rgba(255,102,204,0.6);}
+#yesBtn:hover{transform:scale(1.25);}
+#noBtn{background:#333;color:#fff;position:relative;}
+#musicBtn{background:#993399;color:white;}
+.heart {
+  position:absolute; bottom:-10px; font-size:20px; cursor:pointer; animation:floatUp 6s linear infinite;
+}
+@keyframes floatUp { to{transform:translateY(-100vh) rotate(360deg);opacity:0;} }
+.fullscreen{
+  position:fixed; inset:0; background: radial-gradient(#220022,#330033);
+  color:#ff99dd; display:flex; justify-content:center; align-items:center;
+  flex-direction:column; text-align:center; padding:30px; animation:fadeIn 1s ease; overflow:hidden;
+}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+.ring{font-size:75px;animation:pulse 1.4s infinite;}
+@keyframes pulse{0%{transform:scale(1);}50%{transform:scale(1.2);}100%{transform:scale(1);}}
+.pulse-text{font-size:50px;animation:pulse 1.4s infinite;color:#ff66cc;text-shadow:0 0 10px #ff66cc,0 0 20px #ff99dd,0 0 30px #ff66cc;}
+.glow-text{font-size:20px;color:#ff99dd;text-shadow:0 0 5px #ff66cc,0 0 10px #ff99dd,0 0 15px #ff66cc;margin-top:10px;}
+.love-note{background:#222;color:#ff99dd;padding:20px;border-radius:20px;margin-top:20px;max-width:420px;text-align:left;}
+#replayBtn{margin-top:20px;background:#ff66cc;color:white;padding:12px 28px;font-size:16px;border-radius:25px;cursor:pointer;box-shadow:0 0 15px rgba(255,102,204,0.6);}
+#replayBtn:hover{transform:scale(1.15);}
+.spark { position:absolute;width:4px;height:4px;background:#ff99dd;border-radius:50%; opacity:0.8; pointer-events:none; animation:sparkAnim 1s linear forwards; }
+@keyframes sparkAnim { to{ transform:translate(var(--x), var(--y)) scale(0); opacity:0;} }
+.random-love { position: absolute; font-size:18px; color:#ff66cc; animation:fadeUp 3s ease forwards; text-shadow: 0 0 5px #ff99dd, 0 0 10px #ff66cc; pointer-events:none; }
+@keyframes fadeUp { 0%{opacity:1;transform:translateY(0);}100%{opacity:0;transform:translateY(-100px);} }
+.star { position:absolute; border-radius:50%; background:white; opacity:0.6; }
+.bubble { position:absolute; border-radius:50%; border:1px solid #ff66cc; opacity:0.4; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Hey there! 💌</h1>
+  <div class="typing" id="typingText"></div>
+  <button id="musicBtn">Play Music 🎵</button><br>
+  <button id="yesBtn">Yes 💘</button>
+  <button id="noBtn">No 😏</button>
+</div>
+
+<audio id="bgMusic" loop></audio>
+
+<script>
+const typingText = document.getElementById("typingText");
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const musicBtn = document.getElementById("musicBtn");
+const music = document.getElementById("bgMusic");
+
+const stages = [
+  { msg: `Hey you 😏\nYeah, you.`, music: 'https://www.bensound.com/bensound-music/bensound-tenderness.mp3' },
+  { msg: `I was thinking about you today 😌`, music: 'https://www.bensound.com/bensound-music/bensound-sunny.mp3' },
+  { msg: `And honestly...\nyou make things better 💫`, music: 'https://www.bensound.com/bensound-music/bensound-littleidea.mp3' },
+  { msg: `So I wanted to ask you something 😏`, music: 'https://www.bensound.com/bensound-music/bensound-creativeminds.mp3' },
+  { msg: `Even miles apart…\nWill you be my Valentine? 💌`, music: 'https://www.bensound.com/bensound-music/bensound-funnysong.mp3' }
+];
+
+let stage = 0;
+let noCount = 0;
+
+function typeText(msg){
+  typingText.innerHTML = "";
+  let i=0;
+  const timer=setInterval(()=>{
+    typingText.innerHTML+=msg[i++];
+    if(i>=msg.length) clearInterval(timer);
+  },40);
+}
+typeText(stages[0].msg);
+
+typingText.addEventListener("click", ()=>{
+  if(stage<stages.length-1){
+    stage++;
+    typeText(stages[stage].msg);
+    music.src = stages[stage].music;
+    music.play().catch(err=>console.log("Music blocked:",err));
+  }
+});
+
+musicBtn.addEventListener("click", ()=>music.play().catch(err=>console.log("Music blocked:", err)));
+
+noBtn.addEventListener("click", ()=>{
+  noCount++;
+  if(noCount<5){
+    const responses = ["Hmm 😏","Still teasing 😌","Come on 😤","Really? 😢","Fine 😒"];
+    noBtn.textContent = responses[noCount-1];
+    noBtn.style.transform = `scale(${1-noCount*0.1})`;
+  } else yesBtn.click();
+});
+
+noBtn.addEventListener("mouseover", ()=>{
+  const x=Math.random()*240-120;
+  const y=Math.random()*240-120;
+  noBtn.style.transform=`translate(${x}px,${y}px)`;
+});
+
+// Heart with explosion effect
+function createHeart(){
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.innerHTML = "💖";
+  h.style.left = Math.random() * 100 + "vw";
+  h.style.animationDuration = (Math.random() * 3 + 3) + "s";
+  h.style.fontSize = (Math.random() * 30 + 20) + "px";
+
+  h.addEventListener("click", (e) => {
+    // Explode into multiple smaller hearts
+    for (let i = 0; i < 8; i++) {
+      const mini = document.createElement("div");
+      mini.className = "heart";
+      mini.innerHTML = "💖";
+      mini.style.position = "absolute";
+      mini.style.left = e.clientX + "px";
+      mini.style.top = e.clientY + "px";
+      mini.style.fontSize = (Math.random() * 15 + 10) + "px";
+      mini.style.animationDuration = (Math.random() * 2 + 2) + "s";
+
+      const angle = Math.random() * 2 * Math.PI;
+      const distance = Math.random() * 100 + 50;
+      mini.style.transform = `translate(${Math.cos(angle) * distance}px, ${Math.sin(angle) * distance}px)`;
+
+      mini.style.transition = "all 1.2s ease-out";
+      mini.style.opacity = 0;
+      document.body.appendChild(mini);
+      setTimeout(() => mini.remove(), 1200);
+    }
+    h.remove();
+  });
+
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 6000);
+}
+setInterval(createHeart,500);
+
+// Background stars and bubbles
+for(let i=0;i<50;i++){
+  const star=document.createElement("div"); star.className="star";
+  star.style.width=star.style.height=(Math.random()*3+1)+"px";
+  star.style.left=Math.random()*window.innerWidth+"px";
+  star.style.top=Math.random()*window.innerHeight+"px";
+  star.style.opacity=Math.random();
+  document.body.appendChild(star);
+}
+for(let i=0;i<20;i++){
+  const bubble=document.createElement("div"); bubble.className="bubble";
+  bubble.style.width=bubble.style.height=(Math.random()*20+10)+"px";
+  bubble.style.left=Math.random()*window.innerWidth+"px";
+  bubble.style.top=Math.random()*window.innerHeight+"px";
+  document.body.appendChild(bubble);
+}
+
+// Cursor emoji
+document.addEventListener("mousemove",(e)=>{
+  if(Math.random()<0.1){
+    const emoji=document.createElement("div"); emoji.textContent="💜";
+    emoji.style.position="absolute";
+    emoji.style.left=e.clientX+"px";
+    emoji.style.top=e.clientY+"px";
+    emoji.style.fontSize=(Math.random()*20+15)+"px";
+    emoji.style.pointerEvents="none";
+    document.body.appendChild(emoji);
+    setTimeout(()=>emoji.remove(),1000);
+  }
+});
+
+const loveMsgs = [
+  "Miles apart, heart close 💖",
+  "Sending hugs across the distance 🤗",
+  "You made my Valentine’s Day 😌",
+  "Far away, but always near 💌",
+  "Best Valentine choice even from afar 💫"
+];
+
+yesBtn.addEventListener("click",()=>{
+  music.play().catch(err=>console.log("Music blocked:", err));
+  document.body.innerHTML=`
+    <div class="fullscreen">
+      <div class="ring">💌</div>
+      <h1 class="pulse-text">It’s a Valentine 💘</h1>
+      <p class="glow-text">Even far apart, still close ✨</p>
+      <div class="love-note">
+        Even far away, you make me smile 😌<br>
+        Happy Valentine’s Day 💌
+      </div>
+      <button id="replayBtn">Replay 💌</button>
+    </div>
+  `;
+
+  setInterval(createHeart,300);
+  setInterval(()=>{
+    const msg=document.createElement("div"); msg.className="random-love";
+    msg.textContent = loveMsgs[Math.floor(Math.random()*loveMsgs.length)];
+    msg.style.left = Math.random()*80+"vw";
+    msg.style.top = Math.random()*60+"vh";
+    document.body.appendChild(msg);
+    setTimeout(()=>msg.remove(),3000);
+  },800);
+
+  document.getElementById("replayBtn").addEventListener("click",()=>location.reload());
+});
+
+// Play initial music on first click for autoplay restriction
+document.addEventListener("click", ()=>{
+  music.src = stages[0].music;
+  music.play().catch(err=>console.log("Music blocked:", err));
+}, { once:true });
+</script>
+</body>
+</html>
